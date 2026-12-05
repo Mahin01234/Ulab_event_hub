@@ -275,7 +275,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         
                     </div>
 
-                    <div class="forgot-link">
+                    <div class="forgot-link" id="createAccountLink" <?= (($_POST['role'] ?? 'student') !== 'student') ? 'hidden' : '' ?>>
                         <a href="signup.php">Create a New Account</a>
                     </div>
             </form>
@@ -287,6 +287,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         const emailLabel = document.getElementById('emailLabel');
         const emailInput = document.getElementById('emailInput');
         const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+        const createAccountLink = document.getElementById('createAccountLink');
 
         function updateRoleFields() {
             if (roleSelect.value === 'admin') {
@@ -297,6 +298,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 emailInput.placeholder = '';
             }
             forgotPasswordLink.hidden = roleSelect.value !== 'student';
+            createAccountLink.hidden = roleSelect.value !== 'student';
         }
 
         roleSelect.addEventListener('change', updateRoleFields);
