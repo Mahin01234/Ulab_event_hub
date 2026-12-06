@@ -257,7 +257,11 @@ $buildSportLink = function ($sport) use ($isAdmin, $adminPages, $eventIds, $stud
         .sport-info { min-height: 112px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 12px 20px 14px; background: #fff; }
         .sport-name-button { display: inline-block; border: 0; border-radius: 6px; padding: 9px 14px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease; }
         .sport-name-button:hover { background: #1d4ed8; }
-        .sport-name-button:active { background: #16a34a; transform: scale(0.98); }
+        .sport-name-button:active, .sport-name-button.active {
+            background: #55b5df;
+            color: #fff;
+            transform: scale(0.98);
+        }
         .sport-event-details { display: grid; gap: 5px; color: #475569; font-size: 13px; }
         .sport-event-status { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
         .sport-event-status.ongoing { background: #dcfce7; color: #166534; }
@@ -279,7 +283,7 @@ $buildSportLink = function ($sport) use ($isAdmin, $adminPages, $eventIds, $stud
         </div>
         <nav class="blue-nav">
             <div class="blue-nav-links">
-                <a href="dashboard.php" data-page="dashboard.php">Home</a>
+                <a href="dashboard.php" data-page="dashboard.php" class="active" aria-current="page">Home</a>
                 <?php if (!$isAdmin): ?>
                     <a href="student_registered_events.php" data-page="student_registered_events.php" target="singlePageFrame">Your Registered Events</a>
                 <?php else: ?>
@@ -364,6 +368,18 @@ document.addEventListener('DOMContentLoaded', function () {
         frame.removeAttribute('src');
         frame.classList.remove('active');
         home.classList.remove('hidden');
+        document.querySelectorAll('.blue-nav a.active').forEach(function (activeLink) {
+            activeLink.classList.remove('active');
+            activeLink.removeAttribute('aria-current');
+        });
+        const homeLink = document.querySelector('.blue-nav a[data-page="dashboard.php"]');
+        if (homeLink) {
+            homeLink.classList.add('active');
+            homeLink.setAttribute('aria-current', 'page');
+        }
+        document.querySelectorAll('.sport-name-button.active').forEach(function (activeButton) {
+            activeButton.classList.remove('active');
+        });
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -417,6 +433,22 @@ document.addEventListener('DOMContentLoaded', function () {
             if (page === 'dashboard.php') {
                 showHome();
                 return;
+            }
+
+            document.querySelectorAll('.blue-nav a.active').forEach(function (activeLink) {
+                activeLink.classList.remove('active');
+                activeLink.removeAttribute('aria-current');
+            });
+            if (link.closest('.blue-nav')) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            } else {
+                document.querySelectorAll('.sport-name-button.active').forEach(function (activeButton) {
+                    activeButton.classList.remove('active');
+                });
+                if (link.classList.contains('sport-name-button')) {
+                    link.classList.add('active');
+                }
             }
 
             home.classList.add('hidden');
